@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Surat Ulang Tahun untuk [Nama Pacar]</title>
+  <meta name="description"
+    content="Satu surat ulang tahun pribadi dalam amplop digital dengan latar langit lembut, tulip pastel mekar, dan foto kenangan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Mali:ital,wght@0,400;0,500;0,600;1,400&family=Nunito:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- Latar langit lembut: matahari pastel di kanan atas dan awan pudar melayang pelan -->
+  <div class="sky-backdrop" id="sky-backdrop" aria-hidden="true">
+    <svg class="sky-sun" viewBox="0 0 180 180" width="180" height="180" fill="none">
+      <circle cx="112" cy="68" r="56" fill="#F5CEB0" fill-opacity="0.24" />
+      <circle cx="112" cy="68" r="38" fill="#F7DCA0" fill-opacity="0.48" />
+      <circle cx="112" cy="68" r="24" fill="#F7DCA0" fill-opacity="0.82" />
+      <g stroke="#E3AE89" stroke-width="1.6" stroke-linecap="round" opacity="0.62">
+        <line x1="112" y1="22" x2="112" y2="10" />
+        <line x1="112" y1="114" x2="112" y2="126" />
+        <line x1="66" y1="68" x2="54" y2="68" />
+        <line x1="158" y1="68" x2="170" y2="68" />
+        <line x1="80" y1="36" x2="71" y2="27" />
+        <line x1="144" y1="100" x2="153" y2="109" />
+        <line x1="144" y1="36" x2="153" y2="27" />
+        <line x1="80" y1="100" x2="71" y2="109" />
+      </g>
+    </svg>
+
+    <svg class="sky-cloud cloud-1" viewBox="0 0 200 72" width="200" height="72" fill="none">
+      <path
+        d="M24 58 H172 C185 58 194 49 194 38 C194 28 186 20 175 19 C171 8 159 2 146 5 C137 -1 121 0 112 9 C104 3 90 5 84 14 C75 11 64 16 61 25 C50 24 40 31 38 41 C28 41 20 48 20 55 C20 57 22 58 24 58 Z"
+        fill="#FFFDF8" />
+    </svg>
+
+    <svg class="sky-cloud cloud-2" viewBox="0 0 170 62" width="170" height="62" fill="none">
+      <path
+        d="M20 50 H148 C158 50 166 43 166 34 C166 26 159 19 150 18 C146 9 136 4 125 7 C117 2 104 4 98 12 C90 9 79 13 76 21 C66 20 57 26 55 34 C46 34 39 40 39 47 C39 49 41 50 20 50 Z"
+        fill="#FFFDF8" />
+    </svg>
+
+    <svg class="sky-cloud cloud-3" viewBox="0 0 150 56" width="150" height="56" fill="none">
+      <path
+        d="M18 46 H130 C140 46 146 40 146 32 C146 25 140 19 132 18 C128 10 119 6 109 8 C101 3 90 5 84 13 C76 11 66 15 63 23 C53 23 45 29 44 37 C36 37 30 41 30 45 C30 46 28 46 18 46 Z"
+        fill="#FFFDF8" />
+    </svg>
+  </div>
+
+  <!-- Kontrol tenang untuk menjeda gerakan awan (R-39) -->
+  <button type="button" class="sky-motion-btn" id="sky-motion-btn" aria-pressed="false">
+    <svg id="sky-icon-pause" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <rect x="2.5" y="2" width="3" height="10" rx="1" fill="currentColor" />
+      <rect x="8.5" y="2" width="3" height="10" rx="1" fill="currentColor" />
+    </svg>
+    <svg id="sky-icon-play" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" hidden>
+      <path d="M3.5 2.4L11.5 7L3.5 11.6V2.4Z" fill="currentColor" />
+    </svg>
+    <span id="sky-motion-label">Jeda awan</span>
+  </button>
+
+  <main class="desk-stage" id="desk-stage">
+    <h1 class="sr-only">Surat ulang tahun untuk [Nama Pacar]</h1>
+    <p class="sr-only" id="letter-status" aria-live="polite"></p>
+
+    <!-- Rangkaian tulip pastel kiri & kanan yang tumbuh saat surat terbuka -->
+    <div class="botanical-frame" id="botanical-frame" aria-hidden="true">
+      <svg class="flower-cluster flower-left" viewBox="0 0 210 440" width="210" height="440" fill="none">
+        <!-- Tiga tangkai tulip melengkung dari bawah ke atas -->
+        <path class="stem stem-1" pathLength="1" d="M74 440 C68 350, 94 274, 92 186 C90 142, 102 108, 110 78"
+          stroke="#3D5A45" stroke-width="2.6" stroke-linecap="round" />
+        <path class="stem stem-2" pathLength="1" d="M106 440 C114 370, 140 318, 154 248 C162 210, 162 184, 168 158"
+          stroke="#57755E" stroke-width="2.2" stroke-linecap="round" />
+        <path class="stem stem-3" pathLength="1" d="M48 440 C38 386, 52 338, 46 284 C43 256, 44 236, 48 216"
+          stroke="#68856F" stroke-width="2.1" stroke-linecap="round" />
+
+        <!-- Daun ramping khas tulip -->
+        <g class="leaf leaf-1">
+          <path d="M76 356 C44 328, 34 282, 54 252 C64 284, 76 316, 76 356 Z" fill="#DDE7DC" stroke="#3D5A45"
+            stroke-width="1.4" />
+        </g>
+        <g class="leaf leaf-2">
+          <path d="M90 294 C118 266, 132 224, 116 190 C102 220, 90 256, 90 294 Z" fill="#E4ECE3" stroke="#3D5A45"
+            stroke-width="1.4" />
+        </g>
+        <g class="leaf leaf-3">
+          <path d="M142 326 C172 308, 186 270, 174 236 C158 264, 146 294, 142 326 Z" fill="#DDE7DC" stroke="#57755E"
+            stroke-width="1.35" />
+        </g>
+        <g class="leaf leaf-4">
+          <path d="M46 340 C22 318, 16 286, 30 262 C38 286, 46 312, 46 340 Z" fill="#E4ECE3" stroke="#68856F"
+            stroke-width="1.3" />
+        </g>
+
+        <!-- Tulip 1 kiri bawah: kuning mentega pastel -->
+        <g transform="translate(48 214) rotate(-10)">
+          <g class="bloom bloom-1">
+            <path d="M0 10 C-15 6, -21 -12, -11 -26 C-4 -18, -1 -8, 0 10 Z" fill="#F8E5B8" stroke="#C59F6B"
+              stroke-width="1.3" />
+            <path d="M0 10 C15 6, 21 -12, 11 -26 C4 -18, 1 -8, 0 10 Z" fill="#F8E5B8" stroke="#C59F6B"
+              stroke-width="1.3" />
+            <path d="M0 11 C-11 5, -12 -15, 0 -29 C12 -15, 11 5, 0 11 Z" fill="#F3D69D" stroke="#C59F6B"
+              stroke-width="1.3" />
+          </g>
+        </g>
+
+        <!-- Tulip 2 tengah kanan: dusty rose lembut -->
+        <g transform="translate(168 156) rotate(9)">
+          <g class="bloom bloom-2">
+            <path d="M0 10 C-16 6, -22 -13, -11 -27 C-4 -18, -1 -8, 0 10 Z" fill="#E8B4BC" stroke="#9E4252"
+              stroke-width="1.3" />
+            <path d="M0 10 C16 6, 22 -13, 11 -27 C4 -18, 1 -8, 0 10 Z" fill="#E8B4BC" stroke="#9E4252"
+              stroke-width="1.3" />
+            <path d="M0 11 C-12 5, -13 -16, 0 -30 C13 -16, 12 5, 0 11 Z" fill="#D8929E" stroke="#9E4252"
+              stroke-width="1.3" />
+          </g>
+        </g>
+
+        <!-- Tulip 3 utama atas: blush pink lembut -->
+        <g transform="translate(110 74) rotate(-3)">
+          <g class="bloom bloom-3">
+            <path d="M0 12 C-19 7, -26 -15, -13 -32 C-5 -22, -1 -10, 0 12 Z" fill="#F8DCE0" stroke="#BC7683"
+              stroke-width="1.4" />
+            <path d="M0 12 C19 7, 26 -15, 13 -32 C5 -22, 1 -10, 0 12 Z" fill="#F8DCE0" stroke="#BC7683"
+              stroke-width="1.4" />
+            <path d="M0 13 C-14 6, -15 -19, 0 -36 C15 -19, 14 6, 0 13 Z" fill="#F1C3CA" stroke="#BC7683"
+              stroke-width="1.4" />
+          </g>
+        </g>
+      </svg>
+
+      <svg class="flower-cluster flower-right" viewBox="0 0 210 440" width="210" height="440" fill="none">
+        <!-- Tiga tangkai tulip melengkung dari bawah ke atas -->
+        <path class="stem stem-1" pathLength="1" d="M136 440 C142 350, 116 274, 118 186 C120 142, 108 108, 100 78"
+          stroke="#3D5A45" stroke-width="2.6" stroke-linecap="round" />
+        <path class="stem stem-2" pathLength="1" d="M104 440 C96 370, 70 318, 56 248 C48 210, 48 184, 42 158"
+          stroke="#57755E" stroke-width="2.2" stroke-linecap="round" />
+        <path class="stem stem-3" pathLength="1" d="M162 440 C172 386, 158 338, 164 284 C167 256, 166 236, 162 216"
+          stroke="#68856F" stroke-width="2.1" stroke-linecap="round" />
+
+        <!-- Daun ramping khas tulip -->
+        <g class="leaf leaf-1">
+          <path d="M134 356 C166 328, 176 282, 156 252 C146 284, 134 316, 134 356 Z" fill="#DDE7DC" stroke="#3D5A45"
+            stroke-width="1.4" />
+        </g>
+        <g class="leaf leaf-2">
+          <path d="M120 294 C92 266, 78 224, 94 190 C108 220, 120 256, 120 294 Z" fill="#E4ECE3" stroke="#3D5A45"
+            stroke-width="1.4" />
+        </g>
+        <g class="leaf leaf-3">
+          <path d="M68 326 C38 308, 24 270, 36 236 C52 264, 64 294, 68 326 Z" fill="#DDE7DC" stroke="#57755E"
+            stroke-width="1.35" />
+        </g>
+        <g class="leaf leaf-4">
+          <path d="M164 340 C188 318, 194 286, 180 262 C172 286, 164 312, 164 340 Z" fill="#E4ECE3" stroke="#68856F"
+            stroke-width="1.3" />
+        </g>
+
+        <!-- Tulip 1 kanan bawah: peach pastel hangat -->
+        <g transform="translate(162 214) rotate(10)">
+          <g class="bloom bloom-1">
+            <path d="M0 10 C-15 6, -21 -12, -11 -26 C-4 -18, -1 -8, 0 10 Z" fill="#F8DEC9" stroke="#C28D6C"
+              stroke-width="1.3" />
+            <path d="M0 10 C15 6, 21 -12, 11 -26 C4 -18, 1 -8, 0 10 Z" fill="#F8DEC9" stroke="#C28D6C"
+              stroke-width="1.3" />
+            <path d="M0 11 C-11 5, -12 -15, 0 -29 C12 -15, 11 5, 0 11 Z" fill="#F2C8AA" stroke="#C28D6C"
+              stroke-width="1.3" />
+          </g>
+        </g>
+
+        <!-- Tulip 2 tengah kiri: blush pink lembut -->
+        <g transform="translate(42 156) rotate(-9)">
+          <g class="bloom bloom-2">
+            <path d="M0 10 C-16 6, -22 -13, -11 -27 C-4 -18, -1 -8, 0 10 Z" fill="#F8DCE0" stroke="#BC7683"
+              stroke-width="1.3" />
+            <path d="M0 10 C16 6, 22 -13, 11 -27 C4 -18, 1 -8, 0 10 Z" fill="#F8DCE0" stroke="#BC7683"
+              stroke-width="1.3" />
+            <path d="M0 11 C-12 5, -13 -16, 0 -30 C13 -16, 12 5, 0 11 Z" fill="#F1C3CA" stroke="#BC7683"
+              stroke-width="1.3" />
+          </g>
+        </g>
+
+        <!-- Tulip 3 utama atas: dusty rose lembut -->
+        <g transform="translate(100 74) rotate(3)">
+          <g class="bloom bloom-3">
+            <path d="M0 12 C-19 7, -26 -15, -13 -32 C-5 -22, -1 -10, 0 12 Z" fill="#E8B4BC" stroke="#9E4252"
+              stroke-width="1.4" />
+            <path d="M0 12 C19 7, 26 -15, 13 -32 C5 -22, 1 -10, 0 12 Z" fill="#E8B4BC" stroke="#9E4252"
+              stroke-width="1.4" />
+            <path d="M0 13 C-14 6, -15 -19, 0 -36 C15 -19, 14 6, 0 13 Z" fill="#D8929E" stroke="#9E4252"
+              stroke-width="1.4" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Tampilan awal: satu amplop di tengah layar -->
+    <section class="envelope-view" id="envelope-view" aria-label="Amplop surat ulang tahun">
+      <button type="button" class="envelope-btn" id="envelope-btn" aria-expanded="false" aria-controls="letter-view">
+        <span class="envelope-card" id="envelope-card">
+          <span class="envelope-inner" aria-hidden="true"></span>
+
+          <span class="letter-peek" aria-hidden="true">
+            <span class="peek-line peek-line-short"></span>
+            <span class="peek-line"></span>
+            <span class="peek-line"></span>
+          </span>
+
+          <span class="envelope-pocket-left" aria-hidden="true"></span>
+          <span class="envelope-pocket-right" aria-hidden="true"></span>
+          <span class="envelope-pocket-bottom" aria-hidden="true"></span>
+          <span class="envelope-flap" aria-hidden="true"></span>
+
+          <span class="mini-stamp" aria-hidden="true">
+            <svg width="34" height="38" viewBox="0 0 34 38" fill="none">
+              <rect x="1.5" y="1.5" width="31" height="35" rx="3" fill="#E4ECE3" stroke="#3D5A45" stroke-width="1.3"
+                stroke-dasharray="3 2.5" />
+              <path
+                d="M17 12.2C17 9.6 13.2 8.8 12.2 11.4C11.1 14.3 17 18.2 17 18.2C17 18.2 22.9 14.3 21.8 11.4C20.8 8.8 17 9.6 17 12.2Z"
+                fill="#9E4252" />
+              <line x1="8" y1="24" x2="26" y2="24" stroke="#3D5A45" stroke-width="1.2" stroke-linecap="round" />
+              <line x1="11" y1="28.5" x2="23" y2="28.5" stroke="#3D5A45" stroke-width="1.2" stroke-linecap="round" />
+            </svg>
+          </span>
+
+          <span class="seal-sticker" aria-hidden="true">
+            <svg width="68" height="68" viewBox="0 0 68 68" fill="none">
+              <circle cx="34" cy="34" r="28" fill="#9E4252" />
+              <circle cx="34" cy="34" r="23.5" stroke="#F8E5E4" stroke-width="1.2" stroke-dasharray="3 3" />
+              <path d="M34 33C26 24 17 29 22 36C25 39.5 31 37 34 34.5Z" fill="#F8E5E4" />
+              <path d="M34 33C42 24 51 29 46 36C43 39.5 37 37 34 34.5Z" fill="#F8E5E4" />
+              <path d="M32 35L26 48L31.5 45.5L34 49L35.5 36" fill="#FFFDF8" />
+              <path d="M36 35L42 48L36.5 45.5L34 49L32.5 36" fill="#FFFDF8" />
+              <path
+                d="M34 31.2C34 29.4 31.4 28.9 30.8 30.6C30.1 32.5 34 35.1 34 35.1C34 35.1 37.9 32.5 37.2 30.6C36.6 28.9 34 29.4 34 31.2Z"
+                fill="#9E4252" />
+            </svg>
+          </span>
+
+          <!-- Ganti nama penerima di amplop di sini -->
+          <span class="envelope-address">
+            <span class="address-label">Untuk</span>
+            <span class="address-name">ayang beb yang paling kebo</span>
+          </span>
+        </span>
+      </button>
+
+      <p class="envelope-hint">Ketuk amplop untuk membuka surat</p>
+    </section>
+
+    <!-- Tampilan setelah amplop dibuka: lembaran kertas stationery -->
+    <section class="letter-view" id="letter-view" aria-label="Isi surat ulang tahun">
+      <article class="letter-sheet">
+        <header class="letter-header-grid">
+          <div class="letter-head-copy">
+            <!-- Ganti tanggal di sini -->
+            <p class="letter-date">1/1/2005</p>
+
+            <!-- Ganti panggilan atau nama penerima di sini -->
+            <h2 class="letter-greeting" id="letter-greeting" tabindex="-1">
+              Halo ayang bebku,
+            </h2>
+
+            <p class="letter-opening">
+              Selamat ulang tahun ya sayangku. aku tau kok sekarang ayang banyak cobaan dan mungkin cape
+              tapi tenang beb nanti ada waktunya ayang sering leha leha ya kan.
+            </p>
+          </div>
+
+          <!-- Slot foto polaroid bertempel selotip washi -->
+          <figure class="polaroid-note">
+            <span class="washi-strip" aria-hidden="true"></span>
+            <div class="polaroid-frame">
+              <img id="polaroid-img" src="assets/foto.jpg" width="600" height="600" alt="Foto masa depan ayang beb">
+              <div class="polaroid-placeholder" id="polaroid-placeholder" hidden>
+                <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+                  <rect x="4" y="9" width="26" height="19" rx="3" stroke="#9E4252" stroke-width="1.6" />
+                  <path d="M12 9L14 6H20L22 9" stroke="#9E4252" stroke-width="1.6" stroke-linecap="round" />
+                  <circle cx="17" cy="18.5" r="5" stroke="#9E4252" stroke-width="1.6" />
+                </svg>
+                <p class="placeholder-title">Tempat foto kenangan</p>
+                <p class="placeholder-hint">Taruh foto di <code>assets/foto.jpg</code></p>
+                <button type="button" class="retry-photo-btn" id="retry-photo-btn">
+                  Muat ulang foto
+                </button>
+              </div>
+            </div>
+            <!-- Ganti caption singkat polaroid di sini -->
+            <figcaption class="polaroid-caption">foto masa depan ayang beb</figcaption>
+          </figure>
+        </header>
+
+        <!-- Ganti isi surat di bawah ini -->
+        <div class="letter-body">
+          <p>
+            makasih ya beb dah jadi orang yang bisa nenangin terus nemenin pas akunya lagi ngerasa begitu kaya kemarin
+            terus ya gitu weh da kita kan dah satu otak jadinya buhewhehehe tapi makasih ya beb dah ada di dunia ini
+            ngebuat
+            aku jadi semangat buat jalanin setiap harinya.
+          </p>
+          <p>
+            Di umur yang lebih tua dari aku, aku selalu doain ayang kok buat di permudah
+            semuanya, ddikasihi kasih banyak duit, sama di kasih iphon 21 pro maag ya beb nanti.
+            pokoknya semangat ya sayang aku selalu doain ayang beb, btw ayang sekarang lebih tua dari aku
+          </p>
+          <p>
+            Sekali lagi selamat ulang tahun. moga tahun ini jadi tahun yang
+            baik dan gak bikin ayang stress (kuliah juga termasuk).
+          </p>
+        </div>
+
+        <!-- Ganti penutup dan nama pengirim di sini -->
+        <footer class="letter-signoff">
+          <p class="signoff-note">Dari yang selalu sayang ayang beb,</p>
+          <p class="signoff-name">orang yang sangat amat rajin</p>
+        </footer>
+
+        <div class="letter-actions">
+          <button type="button" class="fold-btn" id="close-letter-btn">
+            Lipat surat lagi
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+
+</html>
